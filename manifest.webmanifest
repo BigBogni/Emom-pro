@@ -1,0 +1,11 @@
+{
+  "name": "Emom Pro",
+  "short_name": "Emom Pro",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0F18",
+  "theme_color": "#0B0F18",
+  "lang": "fr"
+}
