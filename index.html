@@ -850,6 +850,12 @@ html:has(body.work.m-amrap){background:#8A2733;background:color-mix(in srgb,var(
 html.sa{bottom:auto;height:var(--sh,100vh)}
 html.sa body,html.sa #scroller{height:var(--sh,100vh)}
 html.sa #scroller{padding-top:max(env(safe-area-inset-top,0px),20px)}
+/* v11 : la bande du bas = couleur de fond du body ; on la fait coïncider avec le bas du dégradé (invisible) */
+html.sa body.work,html.sa body.rest,html.sa body.wait{--phc:var(--work);background-color:#2E4094;background-color:color-mix(in srgb,var(--phc) 58%,#000);background-image:radial-gradient(120% 55% at 50% -8%,rgba(255,255,255,.26),transparent 62%),linear-gradient(180deg,var(--phc) 25%,transparent 100%)}
+html.sa body.rest{--phc:var(--rest);background-color:#126F55;background-color:color-mix(in srgb,var(--phc) 58%,#000)}
+html.sa body.wait{--phc:var(--wait);background-color:#181E29;background-color:color-mix(in srgb,var(--phc) 58%,#000)}
+html.sa body.work.m-pyramid{--phc:var(--pyr);background-color:#8E4B1B;background-color:color-mix(in srgb,var(--phc) 58%,#000)}
+html.sa body.work.m-amrap{--phc:var(--amr);background-color:#8A2733;background-color:color-mix(in srgb,var(--phc) 58%,#000)}
 /* ===== v7 : hauteur réellement visible (barres dynamiques iOS / Firefox) ===== */
 #scroller{inset:0 0 auto 0;height:var(--vh,100%)}
 body{bottom:auto;height:var(--vh,100%)}
@@ -1200,7 +1206,7 @@ const $=s=>document.querySelector(s);
 try{if(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches)document.documentElement.classList.add('sa')}catch(_){}
 (function(){const root=document.documentElement,setSh=()=>{const L=innerWidth>innerHeight,sh=L?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),ih=Math.round(window.visualViewport?visualViewport.height:innerHeight);root.style.setProperty('--sh',(root.classList.contains('sa')&&sh>ih&&sh-ih<=60?sh:ih)+'px')};setSh();addEventListener('resize',setSh);addEventListener('orientationchange',()=>setTimeout(setSh,300))})();
 (function(){const vv=window.visualViewport,fix=()=>{if(scrollY||document.documentElement.scrollTop||document.body.scrollTop||(vv&&(vv.offsetTop||vv.pageTop))){try{scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}catch(_){}}};addEventListener('scroll',fix,{passive:true});if(vv){vv.addEventListener('scroll',fix);vv.addEventListener('resize',fix)}
-if(location.hash==='#diag'||document.documentElement.classList.contains('sa')){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:22px;z-index:99999;background:#000c;color:#0f0;font:10px monospace;padding:2px;pointer-events:none';document.body.appendChild(d);setInterval(()=>{d.textContent=['v10','ih',innerHeight,'vvh',vv&&Math.round(vv.height),'vvTop',vv&&Math.round(vv.offsetTop),'pgTop',vv&&Math.round(vv.pageTop),'sY',Math.round(scrollY),'screen',screen.height,'sa',document.documentElement.classList.contains('sa')?1:0,'nav',navigator.standalone?1:0,'sh',document.documentElement.style.getPropertyValue('--sh'),'docH',document.documentElement.scrollHeight].join(' ')},500)}})();
+if(location.hash==='#diag'){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:22px;z-index:99999;background:#000c;color:#0f0;font:10px monospace;padding:2px;pointer-events:none';document.body.appendChild(d);setInterval(()=>{d.textContent=['v10','ih',innerHeight,'vvh',vv&&Math.round(vv.height),'vvTop',vv&&Math.round(vv.offsetTop),'pgTop',vv&&Math.round(vv.pageTop),'sY',Math.round(scrollY),'screen',screen.height,'sa',document.documentElement.classList.contains('sa')?1:0,'nav',navigator.standalone?1:0,'sh',document.documentElement.style.getPropertyValue('--sh'),'docH',document.documentElement.scrollHeight].join(' ')},500)}})();
 const pn=t=>parseFloat(String(t==null?'':t).trim().replace(/\s/g,'').replace(',','.'));
 const fmtIn=v=>String(v).replace('.',',');
 /* pas de zoom par pincement ni au double-tap (Safari) */
