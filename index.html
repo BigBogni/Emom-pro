@@ -839,6 +839,10 @@ body[data-pg="setup"] #bell{display:none}
 .sp-name span{color:#FE4202}
 .pf-s.m,.post .pf-s.m{grid-template-columns:auto minmax(max-content,1fr) auto}
 .pf-s.m>div{padding:0 12px}.pf-s.m>div:first-child{padding-left:0}
+/* ===== v7 : hauteur réellement visible (barres dynamiques iOS / Firefox) ===== */
+#scroller{inset:0 0 auto 0;height:var(--vh,100%)}
+body{bottom:auto;height:var(--vh,100%)}
+@media (max-height:640px){#run:not(.am) .ringbox{width:min(60vw,280px,30vh)}.rep b,.rep input.num{font-size:30px}}
 /* ===== v6 : écran d'entraînement plein écran, adapté à toutes les hauteurs ===== */
 #run{min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 #run:not(.am) .ringbox{width:min(66vw,280px,34vh);margin:auto}
@@ -1181,6 +1185,7 @@ window.scrollTo=function(x,y){const sc=document.getElementById('scroller');if(!s
 const ic=(n,c)=>'<svg class="ic'+(c?' '+c:'')+'" aria-hidden="true" focusable="false"><use href="#i-'+n+'"/></svg>';
 const TROPHY_D='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3';
 const $=s=>document.querySelector(s);
+(function(){const vv=window.visualViewport,set=()=>document.documentElement.style.setProperty('--vh',Math.round(vv?vv.height:innerHeight)+'px');set();(vv||window).addEventListener('resize',set);addEventListener('orientationchange',()=>setTimeout(set,300))})();
 const pn=t=>parseFloat(String(t==null?'':t).trim().replace(/\s/g,'').replace(',','.'));
 const fmtIn=v=>String(v).replace('.',',');
 /* pas de zoom par pincement ni au double-tap (Safari) */
@@ -1404,7 +1409,7 @@ function testVoice(){unlockAudio();say('Série 1')}
 ['#vol','#vol2'].forEach(id=>{$(id).oninput=e=>setVol(e.target.value);$(id).onchange=testVol});
 ['#vvol','#vvol2'].forEach(id=>{$(id).oninput=e=>{S.vvol=+e.target.value;save();draw()};$(id).onchange=testVoice});
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-function _show(id){['home','setup','run','done','perf','detail','recap','profile','settings','lib'].forEach(x=>{const el=$('#'+x);if(el)el.classList.toggle('hide',x!==id)});document.body.className='';document.body.dataset.pg=id;$('#tabs').classList.toggle('hide',id==='run');document.querySelectorAll('#tabs [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===(['home','perf','profile','settings'].includes(id)?id:'setup')));navSel(id);if(id==='profile'&&window.__refreshProfile)window.__refreshProfile();if(id==='home'){renderHome();if(window.__refreshFeed)window.__refreshFeed()}if(id==='lib')libDraw();if(id!=='run')setTimeout(()=>{try{flushPend()}catch(e){}},0)}
+function _show(id){['home','setup','run','done','perf','detail','recap','profile','settings','lib'].forEach(x=>{const el=$('#'+x);if(el)el.classList.toggle('hide',x!==id)});document.body.className='';document.body.dataset.pg=id;$('#tabs').classList.toggle('hide',id==='run');document.querySelectorAll('#tabs [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===(['home','perf','profile','settings'].includes(id)?id:'setup')));navSel(id);if(id==='profile'&&window.__refreshProfile)window.__refreshProfile();if(id==='home'){renderHome();if(window.__refreshFeed)window.__refreshFeed()}if(id==='lib')libDraw();if(id==='run'){const sc=$('#scroller');if(sc)sc.scrollTop=0}if(id!=='run')setTimeout(()=>{try{flushPend()}catch(e){}},0)}
 const PGI={home:0,setup:1,lib:1,perf:2,profile:3,settings:4};let curPg='setup';
 function navSel(id){const t=['home','perf','profile','settings'].includes(id)?id:'setup';
   document.querySelectorAll('#tabs [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
